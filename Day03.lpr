@@ -27,17 +27,6 @@ end;
 (*         Regular functions         *)
 (*************************************)
 
-function HasTree(constref AForest: TList<TPlant>; ATree: TPlant): boolean;
-var
-    I: integer;
-begin
-    for I := 0 to AForest.Count-1 do
-        if (AForest[I].X = ATree.X) and (AForest[I].Y = ATree.Y) then
-            Exit(true);
-
-    Result := false;
-end;
-
 function CheckSquare(
     constref AForest: TList<TPlant>;
     AFirst: integer;
@@ -69,7 +58,11 @@ begin
     );
 
     { Check if the two hypothetical points exist }
-    Result := (HasTree(AForest, ThirdPlant) and HasTree(AForest, FourthPlant));
+    Result := (
+        AForest.Contains(ThirdPlant)
+        and
+        AForest.Contains(FourthPlant)
+    );
 end;
 
 { Trees are GUARANTEED to be in order top->down, and left->right }
